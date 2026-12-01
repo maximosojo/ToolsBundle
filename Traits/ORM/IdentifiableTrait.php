@@ -12,6 +12,7 @@
 namespace Maximosojo\ToolsBundle\Traits\ORM;
 
 use Doctrine\ORM\Mapping as ORM;
+use Maximosojo\ToolsBundle\ORM\Id\UuidV7Generator;
 
 /**
  * IdentifiableTrait
@@ -21,18 +22,21 @@ use Doctrine\ORM\Mapping as ORM;
 trait IdentifiableTrait 
 {   
     /**
+     * @var string|null
+     *
      * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
+     * @ORM\Column(type="guid", unique=true)
+     * @ORM\GeneratedValue(strategy="CUSTOM")
+     * @ORM\CustomIdGenerator(class=UuidV7Generator::class)
      */
     protected $id;
     
     /**
      * Get Id
-     * @return integer
+     * @return string|null
      */
-    public function getId()
+    public function getId(): ?string
     {
-        return $this->id;
+        return $this->id ? (string) $this->id : null;
     }
 }

@@ -13,6 +13,7 @@ namespace Maximosojo\ToolsBundle\Model\Notifier\Texter;
 
 use Doctrine\ORM\Mapping as ORM;
 use Maximosojo\ToolsBundle\Traits\ORM\Basic\ExtraDataTrait;
+use Maximosojo\ToolsBundle\Traits\ORM\IdentifiableTrait;
 
 /**
  * Modelo mensajes
@@ -22,12 +23,7 @@ use Maximosojo\ToolsBundle\Traits\ORM\Basic\ExtraDataTrait;
  */
 class ModelMessage implements ModelMessageInterface
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    protected $id;
+    use IdentifiableTrait;
     
     /**
      * Destinatario
@@ -118,11 +114,6 @@ class ModelMessage implements ModelMessageInterface
     {
         $this->transportHistory = [];
         $this->extraData = [];
-    }
-
-    public function getId()
-    {
-        return $this->id;
     }
 
     public function getRecipient()

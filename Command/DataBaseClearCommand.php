@@ -138,10 +138,10 @@ EOT
      * @author Carlos Mendoza <inhack20@gmail.com>
      * @param  string
      * @param  string
-     * @param  \Doctrine\DBAL\Platforms\MySqlPlatform
+     * @param  \Doctrine\DBAL\Platforms\AbstractPlatform
      * @param  string
      */
-    private function truncate($tableName,$output,\Doctrine\DBAL\Platforms\MySqlPlatform $dbPlatform,$connection) 
+    private function truncate($tableName,$output,\Doctrine\DBAL\Platforms\AbstractPlatform $dbPlatform,$connection) 
     {
         $this->io->text(sprintf("Clearing table <info>'%s'</info>...",$tableName));
         $q = $dbPlatform->getTruncateTableSql($tableName);
@@ -153,10 +153,10 @@ EOT
      * @author Carlos Mendoza <inhack20@gmail.com>
      * @param  string
      * @param  string
-     * @param  \Doctrine\DBAL\Platforms\MySqlPlatform
+     * @param  \Doctrine\DBAL\Platforms\AbstractPlatform
      * @param  string
      */
-    private function drop($tableName,$output,\Doctrine\DBAL\Platforms\MySqlPlatform $dbPlatform,$connection) 
+    private function drop($tableName,$output,\Doctrine\DBAL\Platforms\AbstractPlatform $dbPlatform,$connection) 
     {
         $this->io->text(sprintf("Drop table <info>'%s'</info>...",$tableName));
         $q = $dbPlatform->getDropTableSql($tableName);

@@ -4,6 +4,7 @@ namespace Maximosojo\ToolsBundle\Traits\ObjectManager;
 
 use Gedmo\Mapping\Annotation as Gedmo;
 use Doctrine\ORM\Mapping as ORM;
+use Maximosojo\ToolsBundle\ORM\Id\UuidV7Generator;
 
 /**
  * Base de modelos ORM
@@ -13,9 +14,12 @@ use Doctrine\ORM\Mapping as ORM;
 trait TraitBaseORM
 {
     /**
+     * @var string|null
+     *
      * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
+     * @ORM\Column(type="guid", unique=true)
+     * @ORM\GeneratedValue(strategy="CUSTOM")
+     * @ORM\CustomIdGenerator(class=UuidV7Generator::class)
      */
     protected $id;
     

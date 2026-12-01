@@ -4,6 +4,7 @@ namespace Maximosojo\ToolsBundle\Model\Notifier\Mailer;
 
 use Doctrine\ORM\Mapping as ORM;
 use Maximosojo\ToolsBundle\Traits\ORM\Basic\ExtraDataTrait;
+use Maximosojo\ToolsBundle\Traits\ORM\IdentifiableTrait;
 
 /**
  * Cola de correo
@@ -13,12 +14,7 @@ use Maximosojo\ToolsBundle\Traits\ORM\Basic\ExtraDataTrait;
  */
 class ModelQueue implements ModelQueueInterface
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
-    protected $id;
+    use IdentifiableTrait;
 
     /**
      * @var string
@@ -95,11 +91,6 @@ class ModelQueue implements ModelQueueInterface
     public function __construct()
     {
         $this->extraData = [];
-    }
-
-    public function getId()
-    {
-        return $this->id;
     }
 
     public function getSubject()

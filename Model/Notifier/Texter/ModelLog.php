@@ -12,6 +12,7 @@
 namespace Maximosojo\ToolsBundle\Model\Notifier\Texter;
 
 use Doctrine\ORM\Mapping as ORM;
+use Maximosojo\ToolsBundle\Traits\ORM\IdentifiableTrait;
 
 /**
  * Modelo logs
@@ -21,13 +22,7 @@ use Doctrine\ORM\Mapping as ORM;
  */
 class ModelLog
 {
-    /**
-     * @var string
-     * @ORM\Id
-     * @ORM\Column(name="id", type="string", length=255)
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
-    protected $id;
+    use IdentifiableTrait;
 
     /**
      * Mensaje
@@ -69,11 +64,6 @@ class ModelLog
      * @ORM\Column(name="sender", type="string", length=13, nullable=true)
      */
     protected $sender;
-
-    public function getId()
-    {
-        return $this->id;
-    }
 
     public function getContent()
     {

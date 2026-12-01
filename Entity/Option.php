@@ -13,6 +13,7 @@ namespace Maximosojo\ToolsBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Maximosojo\ToolsBundle\Service\OptionManager\OptionInterface;
+use Maximosojo\ToolsBundle\Traits\ORM\IdentifiableTrait;
 
 /**
  * Option
@@ -25,14 +26,7 @@ use Maximosojo\ToolsBundle\Service\OptionManager\OptionInterface;
  */
 class Option implements OptionInterface
 {
-    /**
-     * @var integer
-     *
-     * @ORM\Column(name="id", type="integer")
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
-    protected $id;
+    use IdentifiableTrait;
 
     /**
      * Indice de configuracion
@@ -57,11 +51,6 @@ class Option implements OptionInterface
      * @ORM\Column(name="wrapper", type="string", length=200)
      */
     protected $wrapper;
-    
-    public function getId()
-    {
-        return $this->id;
-    }
 
     public function setKey($key): self
     {
